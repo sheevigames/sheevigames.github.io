@@ -147,13 +147,12 @@ document.documentElement.classList.add('js');
     window.gtag = function () { dataLayer.push(arguments); };
     gtag('js', new Date());
     gtag('config', GA_ID, { anonymize_ip: true });
-    // Count Google Play, notify and social clicks as named events
+    // Count Google Play and social clicks as named events
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
       var h = a.href;
       var kind = /play\.google\.com/.test(h) ? 'play_store_click'
-        : /docs\.google\.com\/forms/.test(h) ? 'notify_signup_click'
         : /youtube\.com|instagram\.com|x\.com/.test(h) ? 'social_click'
         : /press-kit\.zip$/.test(h) ? 'press_kit_download' : null;
       if (kind) gtag('event', kind, { link_url: h, page_path: location.pathname });

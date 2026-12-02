@@ -71,7 +71,7 @@ APPS = {
  ),
  'rogue-altitude': dict(
    cls='rogue', page='page-rogue', name='Rogue Altitude', sub='Jetpack Arena', icon='rogue-altitude-icon-256.png',
-   play=None,
+   play='https://play.google.com/store/apps/details?id=com.shivi.rogueAltitude',
    meta='Free anime-style jetpack battles. Train against bots, then fight friends nearby over Bluetooth or local Wi-Fi.',
    tagline='Strap on a jetpack and take the fight skyward. Train against up to ten bots, then battle friends in the same room over Bluetooth or local Wi-Fi.',
    facts=['🆓 Free','🧑‍✈️ 12 pilots','🗺️ 9 arenas','🤖 Up to 10 bots','📶 Bluetooth &amp; LAN'],
@@ -98,7 +98,7 @@ APPS = {
      ('🏛️','Moonlit Ruins','Ancient ruins by moonlight.'),
    ],
    legal=[('rogue-altitude-privacy.html','Privacy Policy','What the game collects and why'),('rogue-altitude-terms.html','Terms of Use','The rules for playing Rogue Altitude'),('rogue-altitude-delete-data.html','Delete your data','How to remove your game data')],
-   faq=[('When can I play Rogue Altitude?', 'Rogue Altitude is coming soon to Google Play. Tap <strong>Notify me at launch</strong> above and we will let you know when it is out.'), ('Can I play with friends?', 'Yes. Battle friends in the same room over Bluetooth or on the same Wi-Fi network. No accounts are needed.'), ('Can I play on my own?', 'Yes. Train against anywhere from zero to ten bots to practise before you face real players.'), ('Is Rogue Altitude free?', 'Yes. It is free to play, and ads only appear when you choose to watch a rewarded ad.'), ('How many pilots and arenas are there?', 'Twelve pilots across five classes (Assault, Scout, Heavy, Ace and Marksman) and nine arenas, each with its own layout and cover.'), ('How do I delete my game data?', 'Your career and settings are stored on your device. See <a href="../rogue-altitude-delete-data.html">Delete your data</a> for the steps, or to ask us to delete anything you have sent us.')],
+   faq=[('Where can I get Rogue Altitude?', 'Rogue Altitude is free on Google Play for Android phones and tablets. Tap <strong>Get it on Google Play</strong> above to install it.'), ('Can I play with friends?', 'Yes. Battle friends in the same room over Bluetooth or on the same Wi-Fi network. No accounts are needed.'), ('Can I play on my own?', 'Yes. Train against anywhere from zero to ten bots to practise before you face real players.'), ('Is Rogue Altitude free?', 'Yes. It is free to play, and ads only appear when you choose to watch a rewarded ad.'), ('How many pilots and arenas are there?', 'Twelve pilots across five classes (Assault, Scout, Heavy, Ace and Marksman) and nine arenas, each with its own layout and cover.'), ('How do I delete my game data?', 'Your career and settings are stored on your device. See <a href="../rogue-altitude-delete-data.html">Delete your data</a> for the steps, or to ask us to delete anything you have sent us.')],
  ),
  'mindsprint': dict(
    cls='mind', page='page-mind', name='MindSprint', sub='Focus &amp; Memory', icon='mindsprint-icon.png',
@@ -187,15 +187,11 @@ def footer():
   <div class="copy">© 2026 Shivi Games · <a href="mailto:hello@shivisgames.com">hello@shivisgames.com</a></div>
 </div></footer>'''
 
-NOTIFY = {'rogue': 'https://docs.google.com/forms/d/e/1FAIpQLSernqcbTf-pWg8C9GBaFFRgnRoxBcFSFBVP7VU9N30g2vqWBQ/viewform?usp=pp_url&entry.2082480360=Rogue+Altitude+%28jetpack+arena+battles%29', 'mind': 'https://docs.google.com/forms/d/e/1FAIpQLSernqcbTf-pWg8C9GBaFFRgnRoxBcFSFBVP7VU9N30g2vqWBQ/viewform?usp=pp_url&entry.2082480360=MindSprint+%28focus+%26+memory+puzzles%29'}
-
 def play_button(a):
     if a['play']:
         ref = '&referrer=utm_source%3Dshivisgames.com%26utm_medium%3Dwebsite%26utm_content%3D' + a['cls']
         return f'<a class="play" href="{a["play"]}{ref}" rel="noopener">{PLAY_SVG}<span><small>GET IT ON</small>Google Play</span></a>'
-    notify = NOTIFY.get(a['cls'])
-    btn = f'<a class="btn btn-gold notify" href="{notify}" target="_blank" rel="noopener">🔔 Notify me at launch</a>' if notify else ''
-    return '<span class="soon">Coming soon to Google Play</span>' + btn
+    return '<span class="soon">Coming soon to Google Play</span>'
 
 def page(slug, a):
     orient, n, alt = a['shots']
@@ -427,7 +423,7 @@ def showcase():
       <div class="crumbs"><a href="../">Shivi Games</a> › Games</div>
       <h1>Our games</h1>
       <div class="g-sub">Screenshots, Shorts &amp; where to play</div>
-      <p>Every Shivi Games title in one place. Flip through the screenshots, watch a quick Short, then grab the game on Google Play or get a ping when it launches.</p>
+      <p>Every Shivi Games title in one place. Flip through the screenshots, watch a quick Short, then grab the game free on Google Play.</p>
       <ul class="sc-jump" aria-label="Jump to a game">{jump}<li><a href="#shorts">▶ Latest Shorts</a></li></ul>
     </div>
   </div>
