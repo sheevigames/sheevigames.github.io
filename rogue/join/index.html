@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Join a Rogue Altitude room</title>
+    <meta
+      name="description"
+      content="Jetpack battles with friends nearby. Free, plays offline over Bluetooth."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #0b1022;
+        color: #f4f1e8;
+        font: 16px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+          sans-serif;
+      }
+      main {
+        width: min(440px, 100% - 40px);
+        padding: 28px 0;
+        text-align: center;
+      }
+      .logo {
+        font-weight: 900;
+        font-style: italic;
+        font-size: 28px;
+        letter-spacing: 2px;
+      }
+      .logo span {
+        color: #69e6ed;
+      }
+      .kicker {
+        color: #69e6ed;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        margin-top: 24px;
+      }
+      h1 {
+        font-size: 34px;
+        margin: 4px 0 8px;
+      }
+      p {
+        color: #a9b0c9;
+        margin: 0 0 18px;
+      }
+      .button {
+        display: block;
+        margin: 12px 0;
+        padding: 16px;
+        border-radius: 14px;
+        background: #69e6ed;
+        color: #0b1022;
+        font-weight: 900;
+        letter-spacing: 1px;
+        text-decoration: none;
+      }
+      .secondary {
+        background: transparent;
+        color: #f4f1e8;
+        border: 1px solid #2a3358;
+      }
+      .note {
+        font-size: 13px;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="logo">ROGUE <span>//</span> ALTITUDE</div>
+      <div class="kicker" id="kicker">JETPACK BATTLES WITH FRIENDS NEARBY</div>
+      <h1 id="room">Join the room</h1>
+      <p id="lead">Opening Rogue Altitude…</p>
+      <a class="button" id="open" href="#">OPEN IN ROGUE ALTITUDE</a>
+      <a
+        class="button secondary"
+        id="play"
+        href="https://play.google.com/store/apps/details?id=com.shivi.rogueAltitude&amp;referrer=utm_source%3Dqr%26utm_medium%3Dgame"
+        >GET IT ON GOOGLE PLAY</a
+      >
+      <p class="note" id="ios" hidden>
+        The iPhone version is coming soon. Friends on Android can join now.
+      </p>
+      <p class="note">
+        Free. Plays offline over Bluetooth, so keep your phone close to the
+        host’s.
+      </p>
+    </main>
+    <script>
+      (function () {
+        var PACKAGE = 'com.shivi.rogueAltitude';
+        var match = /[?&]room=(ROGUE-\d{4})(?:&|$)/i.exec(location.search);
+        var room = match ? match[1].toUpperCase() : '';
+        var play =
+          'https://play.google.com/store/apps/details?id=' +
+          PACKAGE +
+          '&referrer=' +
+          encodeURIComponent('utm_source=qr&utm_medium=game&utm_content=join');
+        var app = 'rogue-altitude://join' + (room ? '?room=' + room : '');
+        var ua = navigator.userAgent || '';
+        var android = /Android/i.test(ua);
+        var ios =
+          /iPhone|iPad|iPod/i.test(ua) ||
+          (/Macintosh/.test(ua) && 'ontouchend' in document);
+        document.getElementById('room').textContent = room
+          ? 'Join ' + room
+          : 'Rogue Altitude';
+        document.getElementById('play').href = play;
+        var open = document.getElementById('open');
+        if (android) {
+          // Opens the game if installed, otherwise Google Play.
+          open.href =
+            'intent://join' +
+            (room ? '?room=' + room : '') +
+            '#Intent;scheme=rogue-altitude;package=' +
+            PACKAGE +
+            ';S.browser_fallback_url=' +
+            encodeURIComponent(play) +
+            ';end';
+        } else {
+          open.href = app;
+        }
+        if (ios) document.getElementById('ios').hidden = false;
+        if (!android && !ios) {
+          open.hidden = true;
+          document.getElementById('lead').textContent =
+            'Scan this link with your phone to join the room in the game.';
+          return;
+        }
+        document.getElementById('lead').textContent = room
+          ? 'Your friend is hosting a Bluetooth room. Tap to jump in.'
+          : 'Get the game, then join your friend from Find Nearby.';
+        if (room) location.href = open.href;
+      })();
+    </script>
+  </body>
+</html>
